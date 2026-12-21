@@ -12,6 +12,12 @@ and this project's packages adheres to [Semantic Versioning](http://semver.org/s
 - Add a `policies.kyverno.io/v1` PolicyException next to each `kyverno.io/v2` one, so the exceptions also apply to the CEL (ValidatingPolicy) versions of the policies. The CEL ones are always rendered; set `kyvernoPolicyExceptions.legacy.enabled: false` to stop rendering the legacy ones.
 - Label the `kyverno.io/v2` PolicyExceptions with `policy.giantswarm.io/migrated-to-cel: "true"`, to mark them as migrated to CEL.
 
+## [2.3.1] - 2026-12-15
+
+### Fixed
+
+- Grant the controller's `csi-provisioner` permission to watch and update `volumesnapshots`, and its `csi-provisioner` and `csi-resizer` permission to read `volumeattributesclasses`, as the current sidecar versions require.
+
 ## [2.3.0] - 2026-11-12
 
 ### Changed
@@ -227,7 +233,8 @@ and this project's packages adheres to [Semantic Versioning](http://semver.org/s
 
 - Initial release with upstream version 1.13.0.
 
-[Unreleased]: https://github.com/giantswarm/azuredisk-csi-driver-app/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/giantswarm/azuredisk-csi-driver-app/compare/v2.3.1...HEAD
+[2.3.1]: https://github.com/giantswarm/azuredisk-csi-driver-app/compare/v2.3.0...v2.3.1
 [2.3.0]: https://github.com/giantswarm/azuredisk-csi-driver-app/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/giantswarm/azuredisk-csi-driver-app/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/giantswarm/azuredisk-csi-driver-app/compare/v2.0.0...v2.1.0
